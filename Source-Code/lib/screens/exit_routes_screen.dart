@@ -1,32 +1,62 @@
 import 'package:material_ui/material_ui.dart';
 
-class ExitRoutesScreen extends StatelessWidget {
+class ExitRoutesScreen extends StatefulWidget {
   const ExitRoutesScreen({super.key, required this.currentFloor});
 
   final String currentFloor;
 
   @override
+  State<ExitRoutesScreen> createState() => _ExitRoutesScreenState();
+}
+
+class _ExitRoutesScreenState extends State<ExitRoutesScreen> {
+  final Set<int> _completed = {};
+
+  List<String> get _route => [
+    'Start at ${widget.currentFloor}',
+    'Move to the nearest marked corridor',
+    'Follow the approved direction to Staircase A',
+    'Use stairs downward; never use elevators',
+    'Exit through designated East Safe Exit',
+    'Move to the outdoor assembly point',
+  ];
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Exit Routes')),
+      appBar: AppBar(title: const Text('Exit Route')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Current location: $currentFloor',
+            'Verified route from ${widget.currentFloor}',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 14),
-          const _RouteCard(
-            title: 'Primary exit',
-            route: 'Nearest marked exit → main stairwell → ground floor → assembly point',
-            icon: Icons.exit_to_app,
+          const Card(
+            child: ListTile(
+              leading: CircleAvatar(child: Icon(Icons.verified)),
+              title: Text('VERIFIED APPROVED ROUTE'),
+              subtitle: Text(
+                'Follow this route unless smoke, fire, heat, damage, or responders make it unsafe.',
+              ),
+            ),
           ),
-          const _RouteCard(
-            title: 'Secondary exit',
-            route: 'Alternate marked exit → secondary stairwell → ground floor → assembly point',
-            icon: Icons.alt_route,
-          ),
+          const SizedBox(height: 12),
+          for (var i = 0; i < _route.length; i++)
+            Card(
+              child: CheckboxListTile(
+                value: _completed.contains(i),
+                onChanged: (value) => setState(
+                  () =>
+                      value == true ? _completed.add(i) : _completed.remove(i),
+                ),
+                title: Text(
+                  '${i + 1}. ${_route[i]}',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
           const Card(
             child: ListTile(
               leading: CircleAvatar(child: Icon(Icons.warning_amber)),
@@ -37,32 +67,6 @@ class ExitRoutesScreen extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _RouteCard extends StatelessWidget {
-  const _RouteCard({
-    required this.title,
-    required this.route,
-    required this.icon,
-  });
-  final String title;
-  final String route;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: CircleAvatar(child: Icon(icon)),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(route),
-        ),
       ),
     );
   }

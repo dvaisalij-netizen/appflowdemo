@@ -15,17 +15,29 @@ class AssemblyPointsScreen extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.place)),
-              title: const Text('Primary assembly point'),
-              subtitle: Text(assemblyPoint),
+              title: const Text('Primary outdoor assembly point'),
+              subtitle: Text(
+                '$assemblyPoint — designated outdoor gathering area away from the building.',
+              ),
             ),
           ),
           const SizedBox(height: 12),
           const Card(
             child: ListTile(
               leading: CircleAvatar(child: Icon(Icons.location_on_outlined)),
-              title: Text('Backup assembly point'),
+              title: Text('East parking backup point'),
               subtitle: Text(
-                'Use a safe area across the street or another location directed by responders.',
+                'Outdoor gathering area across the east parking lane. Use when the primary point is unsafe.',
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Card(
+            child: ListTile(
+              leading: CircleAvatar(child: Icon(Icons.groups)),
+              title: Text('South field backup point'),
+              subtitle: Text(
+                'Open outdoor field south of the building. Use when directed by responders.',
               ),
             ),
           ),

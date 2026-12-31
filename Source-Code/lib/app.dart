@@ -6,10 +6,13 @@ import 'screens/building_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/emergency_contacts_screen.dart';
+import 'screens/emergency_exits_screen.dart';
 import 'screens/floor_plan_screen.dart';
 import 'screens/floor_selection_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/responsible_persons_screen.dart';
+import 'screens/route_navigation_screen.dart';
 import 'screens/exit_routes_screen.dart';
 import 'screens/assembly_points_screen.dart';
 import 'theme/app_theme.dart';
@@ -121,6 +124,12 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
         ),
         onOpenExitRoutes: () =>
             _pushScreen(ExitRoutesScreen(currentFloor: _currentFloor)),
+        onOpenEmergencyExits: () =>
+            _pushScreen(EmergencyExitsScreen(currentFloor: _currentFloor)),
+        onOpenRouteNavigation: () =>
+            _pushScreen(RouteNavigationScreen(currentFloor: _currentFloor)),
+        onOpenResponsiblePersons: () =>
+            _pushScreen(const ResponsiblePersonsScreen()),
         onOpenAssemblyPoints: () =>
             _pushScreen(AssemblyPointsScreen(assemblyPoint: _assemblyPoint)),
         onOpenEmergencyContacts: () =>

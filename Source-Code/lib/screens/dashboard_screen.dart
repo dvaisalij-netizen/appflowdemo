@@ -14,8 +14,11 @@ class DashboardScreen extends StatelessWidget {
     required this.onOpenGuide,
     required this.onOpenFloorDetails,
     required this.onOpenExitRoutes,
+    required this.onOpenEmergencyExits,
+    required this.onOpenRouteNavigation,
     required this.onOpenAssemblyPoints,
     required this.onOpenEmergencyContacts,
+    required this.onOpenResponsiblePersons,
   });
 
   final String buildingName;
@@ -29,8 +32,11 @@ class DashboardScreen extends StatelessWidget {
   final VoidCallback onOpenGuide;
   final VoidCallback onOpenFloorDetails;
   final VoidCallback onOpenExitRoutes;
+  final VoidCallback onOpenEmergencyExits;
+  final VoidCallback onOpenRouteNavigation;
   final VoidCallback onOpenAssemblyPoints;
   final VoidCallback onOpenEmergencyContacts;
+  final VoidCallback onOpenResponsiblePersons;
 
   @override
   Widget build(BuildContext context) {
@@ -112,9 +118,21 @@ class DashboardScreen extends StatelessWidget {
           ),
           _HomeAction(
             icon: Icons.route_outlined,
-            title: 'Exit Routes',
-            subtitle: 'Locate nearest safe exits and stairs',
+            title: 'Exit Route',
+            subtitle: 'Verified route from your selected floor',
             onTap: onOpenExitRoutes,
+          ),
+          _HomeAction(
+            icon: Icons.exit_to_app,
+            title: 'Emergency Exits',
+            subtitle: 'Available exits for your selected floor',
+            onTap: onOpenEmergencyExits,
+          ),
+          _HomeAction(
+            icon: Icons.navigation_outlined,
+            title: 'Route Navigation',
+            subtitle: 'Select current location and view approved route',
+            onTap: onOpenRouteNavigation,
           ),
           _HomeAction(
             icon: Icons.place_outlined,
@@ -127,6 +145,12 @@ class DashboardScreen extends StatelessWidget {
             title: 'Emergency Contacts',
             subtitle: 'Emergency services and building contacts',
             onTap: onOpenEmergencyContacts,
+          ),
+          _HomeAction(
+            icon: Icons.badge_outlined,
+            title: 'Responsible Persons',
+            subtitle: 'Emergency personnel roles and contacts',
+            onTap: onOpenResponsiblePersons,
           ),
           const SizedBox(height: 14),
           Card(
