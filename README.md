@@ -105,7 +105,8 @@ To set a custom Android app icon:
 ├── apk/                # Compiled release APK build output
 ├── assets/
 │   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
+├── .github/skills/     # The single active GitHub Copilot /commit skill
+├── .agents/            # Preserved changelog helper script only
 ├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
 ├── CHANGELOG.md        # Two-commit progression log & release history
 └── README.md           # Project overview & latest release documentation
