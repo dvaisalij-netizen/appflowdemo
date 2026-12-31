@@ -5,3 +5,8 @@
 git_commit_-m_[RSHIFT]'update[RSHIFT]'
 git_push_origin_main
 
+git_add_.
+git_commit_-m_[RSHIFT]'update[RSHIFT][RSHIFT]'
+git_push_origin_main
+
+[LWIN][LSHIFT][LCONTROL]Bgit_add_.[BACKSPACE]

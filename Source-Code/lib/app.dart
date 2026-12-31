@@ -6,6 +6,8 @@ import 'screens/building_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/emergency_contacts_screen.dart';
+import 'screens/floor_plan_screen.dart';
+import 'screens/floor_selection_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/exit_routes_screen.dart';
@@ -78,6 +80,13 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
     });
   }
 
+  Future<void> _setCurrentFloor(String floor) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('current_floor', floor);
+    if (!mounted) return;
+    setState(() => _currentFloor = floor);
+  }
+
   Future<void> _recordEvacuation(String result) async {
     final prefs = await SharedPreferences.getInstance();
     final entry =
@@ -101,7 +110,15 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
         onStartEvacuation: _openEmergency,
         onEditBuilding: () => setState(() => _selectedIndex = 1),
         onOpenGuide: () => _pushScreen(const GuideScreen()),
-        onOpenFloorDetails: () => setState(() => _selectedIndex = 1),
+        onOpenFloorDetails: () => _pushScreen(
+          FloorSelectionScreen(
+            numberOfFloors: _numberOfFloors,
+            currentFloor: _currentFloor,
+            onSelectFloor: _setCurrentFloor,
+            onOpenFloorPlan: (floor) =>
+                _pushScreen(FloorPlanScreen(floor: floor)),
+          ),
+        ),
         onOpenExitRoutes: () =>
             _pushScreen(ExitRoutesScreen(currentFloor: _currentFloor)),
         onOpenAssemblyPoints: () =>
