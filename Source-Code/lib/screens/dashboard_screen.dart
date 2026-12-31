@@ -12,6 +12,10 @@ class DashboardScreen extends StatelessWidget {
     required this.onStartEvacuation,
     required this.onEditBuilding,
     required this.onOpenGuide,
+    required this.onOpenEmergencyInstructions,
+    required this.onOpenFireEvacuation,
+    required this.onOpenEarthquakeSafety,
+    required this.onOpenEmergencyAlerts,
     required this.onOpenFloorDetails,
     required this.onOpenExitRoutes,
     required this.onOpenEmergencyExits,
@@ -30,6 +34,10 @@ class DashboardScreen extends StatelessWidget {
   final VoidCallback onStartEvacuation;
   final VoidCallback onEditBuilding;
   final VoidCallback onOpenGuide;
+  final VoidCallback onOpenEmergencyInstructions;
+  final VoidCallback onOpenFireEvacuation;
+  final VoidCallback onOpenEarthquakeSafety;
+  final VoidCallback onOpenEmergencyAlerts;
   final VoidCallback onOpenFloorDetails;
   final VoidCallback onOpenExitRoutes;
   final VoidCallback onOpenEmergencyExits;
@@ -109,6 +117,30 @@ class DashboardScreen extends StatelessWidget {
             title: 'Emergency Guide',
             subtitle: 'Core steps for safe evacuation',
             onTap: onOpenGuide,
+          ),
+          _HomeAction(
+            icon: Icons.list_alt_outlined,
+            title: 'Emergency Instructions',
+            subtitle: 'Fire, earthquake, and other emergencies',
+            onTap: onOpenEmergencyInstructions,
+          ),
+          _HomeAction(
+            icon: Icons.local_fire_department_outlined,
+            title: 'Fire Evacuation',
+            subtitle: 'Safe exits, stairs, and assembly locations',
+            onTap: onOpenFireEvacuation,
+          ),
+          _HomeAction(
+            icon: Icons.landscape_outlined,
+            title: 'Earthquake Safety',
+            subtitle: 'Protect yourself, then evacuate when safe',
+            onTap: onOpenEarthquakeSafety,
+          ),
+          _HomeAction(
+            icon: Icons.campaign_outlined,
+            title: 'Emergency Alerts',
+            subtitle: 'Official building announcements',
+            onTap: onOpenEmergencyAlerts,
           ),
           _HomeAction(
             icon: Icons.layers_outlined,

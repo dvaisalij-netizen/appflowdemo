@@ -6,11 +6,15 @@ import 'screens/building_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/emergency_contacts_screen.dart';
+import 'screens/emergency_instructions_screen.dart';
 import 'screens/emergency_exits_screen.dart';
 import 'screens/floor_plan_screen.dart';
 import 'screens/floor_selection_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/fire_evacuation_screen.dart';
+import 'screens/earthquake_safety_screen.dart';
+import 'screens/emergency_alerts_screen.dart';
 import 'screens/responsible_persons_screen.dart';
 import 'screens/route_navigation_screen.dart';
 import 'screens/exit_routes_screen.dart';
@@ -113,6 +117,12 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
         onStartEvacuation: _openEmergency,
         onEditBuilding: () => setState(() => _selectedIndex = 1),
         onOpenGuide: () => _pushScreen(const GuideScreen()),
+        onOpenEmergencyInstructions: () =>
+            _pushScreen(const EmergencyInstructionsScreen()),
+        onOpenFireEvacuation: () => _pushScreen(const FireEvacuationScreen()),
+        onOpenEarthquakeSafety: () =>
+            _pushScreen(const EarthquakeSafetyScreen()),
+        onOpenEmergencyAlerts: () => _pushScreen(const EmergencyAlertsScreen()),
         onOpenFloorDetails: () => _pushScreen(
           FloorSelectionScreen(
             numberOfFloors: _numberOfFloors,

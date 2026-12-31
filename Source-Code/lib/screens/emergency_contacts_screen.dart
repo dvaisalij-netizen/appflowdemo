@@ -23,6 +23,35 @@ class EmergencyContactsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Text(
+            'Building safety personnel',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          _ContactCard(
+            title: 'Building safety officer',
+            number: 'Maya Chen • 555-0101',
+            icon: Icons.shield,
+            onTap: () => _call(context, '5550101'),
+          ),
+          _ContactCard(
+            title: 'Security personnel',
+            number: 'Security desk • 555-0104',
+            icon: Icons.security,
+            onTap: () => _call(context, '5550104'),
+          ),
+          _ContactCard(
+            title: 'Fire warden',
+            number: 'Omar Rahman • 555-0102',
+            icon: Icons.local_fire_department,
+            onTap: () => _call(context, '5550102'),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Emergency services',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
           _ContactCard(
             title: 'Emergency services',
             number: '112',
@@ -31,28 +60,28 @@ class EmergencyContactsScreen extends StatelessWidget {
           ),
           _ContactCard(
             title: 'Fire service',
-            number: 'Local fire department',
+            number: 'Local fire department • 112',
             icon: Icons.local_fire_department,
             onTap: () => _call(context, '112'),
           ),
           _ContactCard(
             title: 'Police',
-            number: 'Local police',
+            number: 'Local police • 112',
             icon: Icons.local_police,
             onTap: () => _call(context, '112'),
           ),
           _ContactCard(
             title: 'Ambulance',
-            number: 'Local ambulance',
+            number: 'Local ambulance • 112',
             icon: Icons.medical_services,
             onTap: () => _call(context, '112'),
           ),
           const Card(
             child: ListTile(
               leading: CircleAvatar(child: Icon(Icons.info_outline)),
-              title: Text('Building contacts'),
+              title: Text('Contact note'),
               subtitle: Text(
-                'Add your building manager, security desk, and accessibility contact in the Building Plan.',
+                'Building personnel details are sample contacts. Confirm current names and numbers with the building manager.',
               ),
             ),
           ),
