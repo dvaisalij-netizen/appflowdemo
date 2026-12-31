@@ -36,6 +36,11 @@ class _FloorPlanScreenState extends State<FloorPlanScreen> {
       Colors.red,
     ),
     _MapLocation(
+      'Assembly Point',
+      Rect.fromLTWH(.42, .92, .16, .07),
+      Colors.purple,
+    ),
+    _MapLocation(
       'West Emergency Exit',
       Rect.fromLTWH(.00, .38, .08, .16),
       Colors.red,
@@ -59,6 +64,8 @@ class _FloorPlanScreenState extends State<FloorPlanScreen> {
       case 'East Emergency Exit':
       case 'West Emergency Exit':
         return 'Emergency exit. Use only if the route is clear and safe.';
+      case 'Assembly Point':
+        return 'Outdoor assembly point. Move away from the building and check in.';
       case 'Fire Extinguisher':
       case 'AED':
       case 'First Aid':
@@ -129,6 +136,7 @@ class _FloorPlanScreenState extends State<FloorPlanScreen> {
               _Legend(color: Colors.orange, label: 'Stairs'),
               _Legend(color: Colors.red, label: 'Exits'),
               _Legend(color: Colors.green, label: 'Safety'),
+              _Legend(color: Colors.purple, label: 'Assembly'),
             ],
           ),
         ],

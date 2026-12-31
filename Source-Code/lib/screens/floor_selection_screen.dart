@@ -47,6 +47,7 @@ class _FloorSelectionScreenState extends State<FloorSelectionScreen> {
             'Avoid smoke, fire, damaged doors, and blocked exits.',
       };
     }
+
     if (floor.contains('floor')) {
       final number = int.tryParse(
         RegExp(r'\d+').firstMatch(floor)?.group(0) ?? '',
@@ -68,6 +69,20 @@ class _FloorSelectionScreenState extends State<FloorSelectionScreen> {
       'Hazard response':
           'Turn back from smoke, heat, flames, or blocked doors.',
     };
+  }
+
+  String get _approvedRoute {
+    if (_selectedFloor.toLowerCase().contains('ground')) {
+      return 'Exterior exit → outdoor assembly point';
+    }
+    return '$_selectedFloor corridor → Staircase A/B → ground floor → East/West Safe Exit → outdoor assembly point';
+  }
+
+  String get _approvedExit {
+    if (_selectedFloor.toLowerCase().contains('ground')) {
+      return 'EXIT E3 — East Exterior Exit';
+    }
+    return 'EXIT E1 — North Staircase / EXIT E2 — South Staircase';
   }
 
   @override
@@ -117,6 +132,18 @@ class _FloorSelectionScreenState extends State<FloorSelectionScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Approved route',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  Text(_approvedRoute),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Emergency exit',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  Text(_approvedExit),
                   const SizedBox(height: 12),
                   for (final entry in info.entries)
                     Padding(

@@ -16,6 +16,11 @@ class DashboardScreen extends StatelessWidget {
     required this.onOpenFireEvacuation,
     required this.onOpenEarthquakeSafety,
     required this.onOpenEmergencyAlerts,
+    required this.onOpenEmergencyChecklist,
+    required this.onOpenFloorWiseEvacuation,
+    required this.onOpenAccessibilitySupport,
+    required this.onOpenResponsibilityAssignment,
+    required this.onOpenSafetyMap,
     required this.onOpenFloorDetails,
     required this.onOpenExitRoutes,
     required this.onOpenEmergencyExits,
@@ -38,6 +43,11 @@ class DashboardScreen extends StatelessWidget {
   final VoidCallback onOpenFireEvacuation;
   final VoidCallback onOpenEarthquakeSafety;
   final VoidCallback onOpenEmergencyAlerts;
+  final VoidCallback onOpenEmergencyChecklist;
+  final VoidCallback onOpenFloorWiseEvacuation;
+  final VoidCallback onOpenAccessibilitySupport;
+  final VoidCallback onOpenResponsibilityAssignment;
+  final VoidCallback onOpenSafetyMap;
   final VoidCallback onOpenFloorDetails;
   final VoidCallback onOpenExitRoutes;
   final VoidCallback onOpenEmergencyExits;
@@ -141,6 +151,36 @@ class DashboardScreen extends StatelessWidget {
             title: 'Emergency Alerts',
             subtitle: 'Official building announcements',
             onTap: onOpenEmergencyAlerts,
+          ),
+          _HomeAction(
+            icon: Icons.checklist_rtl,
+            title: 'Evacuation Checklist',
+            subtitle: 'Mark completed evacuation safety steps',
+            onTap: onOpenEmergencyChecklist,
+          ),
+          _HomeAction(
+            icon: Icons.domain_outlined,
+            title: 'Floor-wise Evacuation',
+            subtitle: 'Approved routes and exits for every floor',
+            onTap: onOpenFloorWiseEvacuation,
+          ),
+          _HomeAction(
+            icon: Icons.accessible,
+            title: 'Accessibility Support',
+            subtitle: 'Assistance for disabilities and elderly residents',
+            onTap: onOpenAccessibilitySupport,
+          ),
+          _HomeAction(
+            icon: Icons.admin_panel_settings_outlined,
+            title: 'Emergency Role Assignment',
+            subtitle: 'Authorized administrator responsibility assignment',
+            onTap: onOpenResponsibilityAssignment,
+          ),
+          _HomeAction(
+            icon: Icons.map_outlined,
+            title: 'Safety Map',
+            subtitle: 'Verified exits, stairs, equipment, and assembly',
+            onTap: onOpenSafetyMap,
           ),
           _HomeAction(
             icon: Icons.layers_outlined,
