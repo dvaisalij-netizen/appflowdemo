@@ -4,17 +4,33 @@ class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
     super.key,
     required this.buildingName,
+    required this.address,
+    required this.numberOfFloors,
+    required this.buildingInformation,
     required this.currentFloor,
     required this.assemblyPoint,
     required this.onStartEvacuation,
     required this.onEditBuilding,
+    required this.onOpenGuide,
+    required this.onOpenFloorDetails,
+    required this.onOpenExitRoutes,
+    required this.onOpenAssemblyPoints,
+    required this.onOpenEmergencyContacts,
   });
 
   final String buildingName;
+  final String address;
+  final String numberOfFloors;
+  final String buildingInformation;
   final String currentFloor;
   final String assemblyPoint;
   final VoidCallback onStartEvacuation;
   final VoidCallback onEditBuilding;
+  final VoidCallback onOpenGuide;
+  final VoidCallback onOpenFloorDetails;
+  final VoidCallback onOpenExitRoutes;
+  final VoidCallback onOpenAssemblyPoints;
+  final VoidCallback onOpenEmergencyContacts;
 
   @override
   Widget build(BuildContext context) {
@@ -77,16 +93,47 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Current plan',
+            'Home',
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
+          _HomeAction(
+            icon: Icons.menu_book_outlined,
+            title: 'Emergency Guide',
+            subtitle: 'Core steps for safe evacuation',
+            onTap: onOpenGuide,
+          ),
+          _HomeAction(
+            icon: Icons.layers_outlined,
+            title: 'Floor Details',
+            subtitle: '$currentFloor • $numberOfFloors floors',
+            onTap: onOpenFloorDetails,
+          ),
+          _HomeAction(
+            icon: Icons.route_outlined,
+            title: 'Exit Routes',
+            subtitle: 'Locate nearest safe exits and stairs',
+            onTap: onOpenExitRoutes,
+          ),
+          _HomeAction(
+            icon: Icons.place_outlined,
+            title: 'Assembly Points',
+            subtitle: assemblyPoint,
+            onTap: onOpenAssemblyPoints,
+          ),
+          _HomeAction(
+            icon: Icons.contact_phone_outlined,
+            title: 'Emergency Contacts',
+            subtitle: 'Emergency services and building contacts',
+            onTap: onOpenEmergencyContacts,
+          ),
+          const SizedBox(height: 14),
           Card(
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.apartment)),
               title: Text(buildingName),
-              subtitle: Text('$currentFloor • Assembly: $assemblyPoint'),
+              subtitle: Text('$address • $buildingInformation'),
               trailing: IconButton(
                 onPressed: onEditBuilding,
                 icon: const Icon(Icons.edit_outlined),
@@ -104,6 +151,34 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HomeAction extends StatelessWidget {
+  const _HomeAction({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        onTap: onTap,
+        leading: CircleAvatar(child: Icon(icon)),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
       ),
     );
   }

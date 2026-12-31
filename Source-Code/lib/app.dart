@@ -5,8 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/building_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_screen.dart';
+import 'screens/emergency_contacts_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/exit_routes_screen.dart';
+import 'screens/assembly_points_screen.dart';
 import 'theme/app_theme.dart';
 
 class EvacuationFlowApp extends StatefulWidget {
@@ -20,6 +23,9 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
   final _navigatorKey = GlobalKey<NavigatorState>();
   int _selectedIndex = 0;
   String _buildingName = 'My building';
+  String _address = 'Address not set';
+  String _numberOfFloors = 'Not set';
+  String _buildingInformation = 'No building information added';
   String _currentFloor = 'Ground floor';
   String _assemblyPoint = 'Main parking area';
   List<String> _history = [];
@@ -35,20 +41,38 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
     if (!mounted) return;
     setState(() {
       _buildingName = prefs.getString('building_name') ?? 'My building';
+      _address = prefs.getString('building_address') ?? 'Address not set';
+      _numberOfFloors = prefs.getString('number_of_floors') ?? 'Not set';
+      _buildingInformation =
+          prefs.getString('building_information') ??
+          'No building information added';
       _currentFloor = prefs.getString('current_floor') ?? 'Ground floor';
       _assemblyPoint = prefs.getString('assembly_point') ?? 'Main parking area';
       _history = prefs.getStringList('evacuation_history') ?? [];
     });
   }
 
-  Future<void> _saveProfile(String name, String floor, String assembly) async {
+  Future<void> _saveProfile(
+    String name,
+    String address,
+    String floors,
+    String information,
+    String floor,
+    String assembly,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('building_name', name);
+    await prefs.setString('building_address', address);
+    await prefs.setString('number_of_floors', floors);
+    await prefs.setString('building_information', information);
     await prefs.setString('current_floor', floor);
     await prefs.setString('assembly_point', assembly);
     if (!mounted) return;
     setState(() {
       _buildingName = name;
+      _address = address;
+      _numberOfFloors = floors;
+      _buildingInformation = information;
       _currentFloor = floor;
       _assemblyPoint = assembly;
     });
@@ -69,13 +93,27 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
     final destinations = <Widget>[
       DashboardScreen(
         buildingName: _buildingName,
+        address: _address,
+        numberOfFloors: _numberOfFloors,
+        buildingInformation: _buildingInformation,
         currentFloor: _currentFloor,
         assemblyPoint: _assemblyPoint,
         onStartEvacuation: _openEmergency,
         onEditBuilding: () => setState(() => _selectedIndex = 1),
+        onOpenGuide: () => _pushScreen(const GuideScreen()),
+        onOpenFloorDetails: () => setState(() => _selectedIndex = 1),
+        onOpenExitRoutes: () =>
+            _pushScreen(ExitRoutesScreen(currentFloor: _currentFloor)),
+        onOpenAssemblyPoints: () =>
+            _pushScreen(AssemblyPointsScreen(assemblyPoint: _assemblyPoint)),
+        onOpenEmergencyContacts: () =>
+            _pushScreen(const EmergencyContactsScreen()),
       ),
       BuildingScreen(
         buildingName: _buildingName,
+        address: _address,
+        numberOfFloors: _numberOfFloors,
+        buildingInformation: _buildingInformation,
         currentFloor: _currentFloor,
         assemblyPoint: _assemblyPoint,
         onSave: _saveProfile,
@@ -134,6 +172,12 @@ class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
           onComplete: _recordEvacuation,
         ),
       ),
+    );
+  }
+
+  void _pushScreen(Widget screen) {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(builder: (_) => screen),
     );
   }
 }
