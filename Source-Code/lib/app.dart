@@ -1,48 +1,137 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'screens/building_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/emergency_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class EvacuationFlowApp extends StatefulWidget {
+  const EvacuationFlowApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<EvacuationFlowApp> createState() => _EvacuationFlowAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _EvacuationFlowAppState extends State<EvacuationFlowApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
   int _selectedIndex = 0;
+  String _buildingName = 'My building';
+  String _currentFloor = 'Ground floor';
+  String _assemblyPoint = 'Main parking area';
+  List<String> _history = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _buildingName = prefs.getString('building_name') ?? 'My building';
+      _currentFloor = prefs.getString('current_floor') ?? 'Ground floor';
+      _assemblyPoint = prefs.getString('assembly_point') ?? 'Main parking area';
+      _history = prefs.getStringList('evacuation_history') ?? [];
+    });
+  }
+
+  Future<void> _saveProfile(String name, String floor, String assembly) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('building_name', name);
+    await prefs.setString('current_floor', floor);
+    await prefs.setString('assembly_point', assembly);
+    if (!mounted) return;
+    setState(() {
+      _buildingName = name;
+      _currentFloor = floor;
+      _assemblyPoint = assembly;
+    });
+  }
+
+  Future<void> _recordEvacuation(String result) async {
+    final prefs = await SharedPreferences.getInstance();
+    final entry =
+        '${DateTime.now().toIso8601String()}|$result|$_buildingName|$_currentFloor';
+    final updated = [entry, ..._history].take(20).toList();
+    await prefs.setStringList('evacuation_history', updated);
+    if (!mounted) return;
+    setState(() => _history = updated);
+  }
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
+      DashboardScreen(
+        buildingName: _buildingName,
+        currentFloor: _currentFloor,
+        assemblyPoint: _assemblyPoint,
+        onStartEvacuation: _openEmergency,
+        onEditBuilding: () => setState(() => _selectedIndex = 1),
+      ),
+      BuildingScreen(
+        buildingName: _buildingName,
+        currentFloor: _currentFloor,
+        assemblyPoint: _assemblyPoint,
+        onSave: _saveProfile,
+      ),
       const GuideScreen(),
+      HistoryScreen(entries: _history),
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      navigatorKey: _navigatorKey,
+      title: 'Evacuationflow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
+      themeMode: ThemeMode.system,
       home: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: destinations),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          onDestinationSelected: (index) =>
+              setState(() => _selectedIndex = index),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.apartment_outlined),
+              selectedIcon: Icon(Icons.apartment),
+              label: 'Building',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.shield_outlined),
+              selectedIcon: Icon(Icons.shield),
+              label: 'Safety',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.history_outlined),
+              selectedIcon: Icon(Icons.history),
+              label: 'History',
+            ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _openEmergency() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => EmergencyScreen(
+          buildingName: _buildingName,
+          currentFloor: _currentFloor,
+          assemblyPoint: _assemblyPoint,
+          onComplete: _recordEvacuation,
         ),
       ),
     );
